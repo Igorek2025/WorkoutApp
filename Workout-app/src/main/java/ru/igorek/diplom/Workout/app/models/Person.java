@@ -1,6 +1,7 @@
 package ru.igorek.diplom.Workout.app.models;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity

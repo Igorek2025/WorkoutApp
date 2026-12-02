@@ -1,17 +1,20 @@
 services:
   postgres:
-    image: postgres:latest
+    image: postgres:17
     ports:
       - "5433:5432"
     environment:
       POSTGRES_DB: WorkoutAppDiplom
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: Barsik
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
   app:
     container_name: springboot
     image: springboot
     build: ./
+    restart: on-failure
     ports:
       - "8080:8080"
     depends_on:
@@ -21,3 +24,6 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/WorkoutAppDiplom
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: Barsik
+
+volumes:
+  postgres_data:
